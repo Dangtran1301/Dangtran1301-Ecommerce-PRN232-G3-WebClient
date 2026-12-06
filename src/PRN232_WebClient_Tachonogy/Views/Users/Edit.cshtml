@@ -4,8 +4,6 @@
     Layout = "_Layout";
 }
 
-<h2>@ViewData["Title"]</h2>
-
 <div class="container mt-4">
     <form asp-action="Edit" method="post">
         <input type="hidden" asp-for="UserId" />
@@ -41,7 +39,7 @@
             <a asp-action="Index" class="btn btn-secondary">Back</a>
             <button type="submit" class="btn btn-success">Save Changes</button>
         </div>
-    </form>
+    </div>
 </div>
 
 @section Scripts {

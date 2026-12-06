@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build
+        run: dotnet build src/PRN232_WebClient_Tachonogy.sln -c Release
+
+  push-image:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build and push
+        run: |
+          LATEST="ghcr.io/${{ github.repository }}/webclient:latest"
+          SHA="ghcr.io/${{ github.repository }}/webclient-${GITHUB_SHA:0:7}"
+          docker build -f src/PRN232_WebClient_Tachonogy/Dockerfile -t $LATEST -t $SHA src/PRN232_WebClient_Tachonogy
+          docker push $LATEST
+          docker push $SHA

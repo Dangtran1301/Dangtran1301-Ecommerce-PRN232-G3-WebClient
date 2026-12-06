@@ -5,26 +5,30 @@
 }
 
 <div class="container py-4">
-    <h2>@ViewData["Title"]</h2>
-    <div class="card">
-        <div class="card-body">
-            <dl class="row">
-                <dt class="col-sm-3">Product ID:</dt>
-                <dd class="col-sm-9">@Model.ProductId</dd>
-
-                <dt class="col-sm-3">Quantity:</dt>
-                <dd class="col-sm-9">
-                    <span class="badge @(Model.Quantity > 0 ? "bg-success" : "bg-danger") fs-6">
-                        @Model.Quantity
-                    </span>
-                </dd>
-
-                <dt class="col-sm-3">Location:</dt>
-                <dd class="col-sm-9">@Model.Location</dd>
-            </dl>
-            <a asp-action="Index" class="btn btn-secondary">Back</a>
+    <div class="page-header">
+        <h1>@ViewData["Title"]</h1>
+        <div class="page-actions">
+            <a asp-action="Index" class="btn btn-outline-soft">
+                <i class="fas fa-arrow-left me-2"></i> Back to List
+            </a>
         </div>
     </div>
+
+    <div class="card-panel">
+        <dl class="row">
+            <dt class="col-sm-3">Product ID:</dt>
+            <dd class="col-sm-9">@Model.ProductId</dd>
+
+            <dt class="col-sm-3">Quantity:</dt>
+            <dd class="col-sm-9">
+                @{
+                    var badgeClass = Model.Quantity > 0 ? "badge-status-completed" : "badge-status-cancelled";
+                }
+                <span class="badge-status @badgeClass">@Model.Quantity</span>
+            </dd>
+
+            <dt class="col-sm-3">Location:</dt>
+            <dd class="col-sm-9">@Model.Location</dd>
+        </dl>
+    </div>
 </div>
-
-
