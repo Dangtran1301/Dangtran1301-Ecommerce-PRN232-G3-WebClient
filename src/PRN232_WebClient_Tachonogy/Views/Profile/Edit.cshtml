@@ -7,11 +7,12 @@
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card shadow border-0">
-                <div class="card-header bg-info text-white text-center">
-                    <h3>Edit Profile</h3>
+            <div class="card-panel">
+                <div class="page-header">
+                    <h1>@ViewData["Title"]</h1>
                 </div>
-                <div class="card-body">
+
+                <div class="form-card">
                     <form asp-action="Edit" method="post" enctype="multipart/form-data">
                         <div class="form-group mb-3">
                             <label asp-for="FullName" class="form-label"></label>
@@ -51,10 +52,10 @@
                         </div>
 
                         <div class="text-center mt-4">
-                            <button type="submit" class="btn btn-success px-4">
+                            <button type="submit" class="btn btn-accent px-4">
                                 <i class="bi bi-save"></i> Save Changes
                             </button>
-                            <a asp-action="Index" class="btn btn-secondary px-4 ms-2">
+                            <a asp-action="Index" class="btn btn-outline-soft px-4 ms-2">
                                 <i class="bi bi-arrow-left"></i> Cancel
                             </a>
                         </div>

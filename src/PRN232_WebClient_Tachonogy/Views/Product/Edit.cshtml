@@ -10,7 +10,7 @@
         <i class="bi bi-pencil-square me-2"></i>@ViewData["Title"]
     </h2>
 
-    <div class="card shadow-sm">
+    <div class="card card-panel form-card">
         <div class="card-body">
             <form asp-action="Edit" method="post">
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -323,10 +323,10 @@
                 }
 
                 <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-success">
+                    <button type="submit" class="btn btn-accent">
                         <i class="bi bi-check-circle me-1"></i> Save Changes
                     </button>
-                    <a asp-action="Index" class="btn btn-secondary">
+                    <a asp-action="Index" class="btn btn-outline-soft">
                         <i class="bi bi-arrow-left me-1"></i> Cancel
                     </a>
                 </div>

@@ -5,6 +5,8 @@
 
 <h2>@ViewData["Title"]</h2>
 
+<div class="card card-panel form-card">
+    <div class="card-body">
 <form asp-controller="Brand" asp-action="Edit" method="post">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
     <div class="mb-3">
@@ -22,9 +24,11 @@
         <input asp-for="WebsiteUrl" type="url" class="form-control" placeholder="https://example.com" />
         <span asp-validation-for="WebsiteUrl" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-success">Save</button>
-    <a asp-action="Index" class="btn btn-secondary">Back</a>
+    <button type="submit" class="btn btn-accent">Save</button>
+    <a asp-action="Index" class="btn btn-outline-soft">Back</a>
 </form>
+    </div>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

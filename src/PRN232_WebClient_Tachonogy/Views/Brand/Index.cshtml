@@ -20,33 +20,33 @@
 {
         <div class="alert alert-danger text-center fw-semibold">@TempData["ErrorMessage"]</div>
 }
-    <form asp-action="Index" method="get" class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-3">
+    <form asp-action="Index" method="get" class="filter-bar d-flex justify-content-between flex-wrap gap-3">
         <div class="d-flex flex-grow-1" style="max-width: 500px;">
-            <input type="text" name="keyword" value="@keyword" class="form-control me-2"
+            <input type="text" name="keyword" value="@keyword" class="form-control search-input me-2"
                    placeholder="🔍 Search brand..." />
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-accent">
                 <i class="bi bi-search"></i> Search
             </button>
         </div>
 
         @if (User.IsInRole("Admin"))
         {
-            <a asp-action="Create" class="btn btn-success">
+            <a asp-action="Create" class="btn btn-accent">
                 <i class="bi bi-plus-lg me-1"></i> Add New
             </a>
         }
     </form>
     @if (Model == null || !Model.Items.Any())
     {
-        <div class="alert alert-info text-center py-4">
-            <i class="bi bi-info-circle me-1"></i> No brands found.
+        <div class="empty-state">
+            <i class="bi bi-info-circle empty-icon"></i> No brands found.
         </div>
     }
     else
     {
-        <div class="table-responsive shadow-sm rounded-4 overflow-hidden">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-dark text-white text-uppercase">
+        <div class="table-responsive table-panel overflow-hidden">
+            <table class="table table-hover align-middle">
+                <thead>
                     <tr>
                         <th>Brand Name</th>
                         <th>Description</th>

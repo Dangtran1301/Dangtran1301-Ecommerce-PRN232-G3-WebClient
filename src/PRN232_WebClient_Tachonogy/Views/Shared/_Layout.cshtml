@@ -17,7 +17,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-light bg-white sticky-top shadow-sm mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Tachonogy</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -70,9 +70,6 @@
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Order" asp-action="Index">Orders</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Auth" asp-action="Login">Login</a>
-                            </li>
                         }
 
                         @if (role is "Admin")
@@ -121,15 +118,7 @@
             @RenderBody()
         </main>
     </div>
-    @if (ViewBag.SuccessMessages != null)
-    {
-        <script>toastr.success("@ViewBag.SuccessMessages");</script>
-    }
-    @if (ViewBag.ErrorMessages != null)
-    {
-        <script>toastr.error("@ViewBag.ErrorMessages");</script>
-    }
-    <footer class="border-top footer text-muted">
+    <footer class="footer text-muted py-3 text-center">
         <div class="container">
             &copy; 2025 - PRN232_WebClient_Tachonogy - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
@@ -156,13 +145,13 @@
         @:toastr.error("@ViewBag.ErrorMessages");
     }
 
-    @if (TempData["SuccessMessages"] != null)
+    @if (TempData["SuccessMessages"] != null || TempData["SuccessMessage"] != null)
     {
-        @:toastr.success("@TempData["SuccessMessages"]");
+        @:toastr.success("@(TempData["SuccessMessages"] ?? TempData["SuccessMessage"])");
     }
-    @if (TempData["ErrorMessages"] != null)
+    @if (TempData["ErrorMessages"] != null || TempData["ErrorMessage"] != null)
     {
-        @:toastr.error("@TempData["ErrorMessages"]");
+        @:toastr.error("@(TempData["ErrorMessages"] ?? TempData["ErrorMessage"])");
     }
 </script>
     @await RenderSectionAsync("Scripts", required: false)

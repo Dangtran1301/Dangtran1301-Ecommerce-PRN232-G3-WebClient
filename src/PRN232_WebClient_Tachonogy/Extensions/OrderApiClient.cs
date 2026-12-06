@@ -6,7 +6,7 @@ namespace PRN232_WebClient_Tachonogy.Extensions
 {
     public class OrderApiClient : IOrderApiClient
     {
-        private const string BaseUrl = "https://localhost:7099/api/Orders";
+        private const string BaseUrl = "orders";
         private readonly IApiClient apiClient;
 
         public OrderApiClient(IApiClient apiClient)
